@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
 
-export function createEventRouter(eventController) {
+export function createEventRouter(eventController, bookingController) {
   const router = Router();
 
   router.use(authenticate);
@@ -11,6 +11,9 @@ export function createEventRouter(eventController) {
   router.post('/', requireAdmin, eventController.create);
   router.put('/:id', requireAdmin, eventController.update);
   router.delete('/:id', requireAdmin, eventController.remove);
+
+  router.post('/:id/book', bookingController.book);
+  router.post('/:id/add-seats', requireAdmin, bookingController.addSeats);
 
   return router;
 }

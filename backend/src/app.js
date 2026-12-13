@@ -9,6 +9,10 @@ import { createEventRepository } from './repositories/eventRepository.js';
 import { createEventService } from './services/eventService.js';
 import { createEventController } from './controllers/eventController.js';
 import { createEventRouter } from './routes/eventRoutes.js';
+import { createBookingRepository } from './repositories/bookingRepository.js';
+import { createBookingService } from './services/bookingService.js';
+import { createBookingController } from './controllers/bookingController.js';
+import { createBookingRouter } from './routes/bookingRoutes.js';
 
 export function createApp(db) {
   const app = express();
@@ -27,9 +31,16 @@ export function createApp(db) {
   app.use('/api/auth', createAuthRouter(authController));
 
   const eventRepo = createEventRepository(db);
+  const bookingRepo = createBookingRepository(db);
+
   const eventService = createEventService(eventRepo);
   const eventController = createEventController(eventService);
-  app.use('/api/events', createEventRouter(eventController));
+
+  const bookingService = createBookingService(bookingRepo, eventRepo);
+  const bookingController = createBookingController(bookingService);
+
+  app.use('/api/events', createEventRouter(eventController, bookingController));
+  app.use('/api/bookings', createBookingRouter(bookingController));
 
   app.use(errorHandler);
 

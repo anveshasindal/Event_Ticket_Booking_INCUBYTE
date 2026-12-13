@@ -98,5 +98,9 @@ export function createEventRepository(db) {
     delete(id) {
       return db.prepare('DELETE FROM events WHERE id = ?').run(id);
     },
+    adjustSeats(id, delta) {
+      db.prepare('UPDATE events SET seats_available = seats_available + ? WHERE id = ?').run(delta, id);
+      return this.findById(id).seats_available;
+    },
   };
 }
