@@ -7,4 +7,4 @@
 - Admin can add new event, update event details, delete event and add more seats to existing event.
 - Main rules to handle: event code must be unique, ticket count must be whole number minimum 1 and not more than available seats, past events cannot be booked.
 - On cancel, seats should be added back and same booking cannot be cancelled two times.
-- Tech stack: Node.js, TypeScript, Express, SQLite for backend and React, Vite, Tailwind CSS for frontend.
+- Tech stack: Node.js, JavaScript, Express, SQLite for backend and React, Vite, Tailwind CSS for frontend.
