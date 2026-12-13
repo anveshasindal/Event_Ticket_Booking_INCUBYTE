@@ -5,6 +5,10 @@ import { createUserRepository } from './repositories/userRepository.js';
 import { createAuthService } from './services/authService.js';
 import { createAuthController } from './controllers/authController.js';
 import { createAuthRouter } from './routes/authRoutes.js';
+import { createEventRepository } from './repositories/eventRepository.js';
+import { createEventService } from './services/eventService.js';
+import { createEventController } from './controllers/eventController.js';
+import { createEventRouter } from './routes/eventRoutes.js';
 
 export function createApp(db) {
   const app = express();
@@ -21,6 +25,11 @@ export function createApp(db) {
   const authService = createAuthService(userRepo);
   const authController = createAuthController(authService);
   app.use('/api/auth', createAuthRouter(authController));
+
+  const eventRepo = createEventRepository(db);
+  const eventService = createEventService(eventRepo);
+  const eventController = createEventController(eventService);
+  app.use('/api/events', createEventRouter(eventController));
 
   app.use(errorHandler);
 
