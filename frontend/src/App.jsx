@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import AuthView from './components/AuthView.jsx';
 import EventsDashboard from './components/EventsDashboard.jsx';
+import MyBookings from './components/MyBookings.jsx';
+import AdminPanel from './components/AdminPanel.jsx';
 
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem('token') || '');
@@ -98,10 +100,8 @@ export default function App() {
 
       <main className="max-w-6xl mx-auto px-4 py-8">
         {tab === 'events' && <EventsDashboard token={token} />}
-        {tab === 'bookings' && <div className="text-slate-500">My Bookings coming in next step...</div>}
-        {tab === 'admin' && user.role === 'admin' && (
-          <div className="text-slate-500">Admin Panel coming in next step...</div>
-        )}
+        {tab === 'bookings' && <MyBookings token={token} />}
+        {tab === 'admin' && user.role === 'admin' && <AdminPanel token={token} />}
       </main>
     </div>
   );
