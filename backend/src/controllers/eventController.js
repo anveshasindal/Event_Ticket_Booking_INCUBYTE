@@ -1,13 +1,5 @@
-import { AppError } from '../middleware/errorHandler.js';
+import { parsePositiveIntId } from '../utils/parseId.js';
 import { createEventSchema, updateEventSchema } from '../validators/eventValidator.js';
-
-function parseId(rawId) {
-  const id = Number(rawId);
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new AppError('Invalid event ID', 400);
-  }
-  return id;
-}
 
 export function createEventController(eventService) {
   return {
@@ -42,7 +34,7 @@ export function createEventController(eventService) {
 
     update(req, res, next) {
       try {
-        const id = parseId(req.params.id);
+        const id = parsePositiveIntId(req.params.id, 'event');
         const data = updateEventSchema.parse(req.body);
         const event = eventService.updateEvent(id, data);
         res.status(200).json({ event });
@@ -53,7 +45,7 @@ export function createEventController(eventService) {
 
     remove(req, res, next) {
       try {
-        const id = parseId(req.params.id);
+        const id = parsePositiveIntId(req.params.id, 'event');
         eventService.deleteEvent(id);
         res.status(200).json({ message: 'Event deleted successfully' });
       } catch (err) {
