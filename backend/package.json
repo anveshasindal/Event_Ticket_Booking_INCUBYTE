@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "vitest run",
+  "test": "vitest run --pool=threads --poolOptions.threads.singleThread",
+
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "test:watch": "vitest"
